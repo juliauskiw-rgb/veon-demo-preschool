@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { brand, locations } from "../data/site";
+interface Props { home?: string; }
+const { home = "" } = Astro.props;
+const future = ["Про нас", "Програма", "Локації", "Вартість і умови", "Вступ", "Родинам Захисників", "Галерея", "Новини", "Контакти", "Політика конфіденційності", "Англійська версія"];
+const B: string = import.meta.env.BASE_URL ?? "/";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href={`${home}#top`} aria-label="Яскрава доШкола, на початок сторінки">
+        <picture>
+          <source srcset={B + "img/logo.webp"} type="image/webp" />
+          <img src={B + "img/logo.png"} width="506" height="114" alt="Яскрава доШкола" loading="lazy" decoding="async" />
+        </picture>
+      </a>
+      <p class="site-footer__slogan">{brand.slogan}</p>
+    </div>
+
+    {locations.map((l) => (
+      <div class="site-footer__loc">
+        <h2 class="site-footer__title">{l.name}</h2>
+        <p>{l.address}</p>
+        <p><a class="link" href={`tel:${l.tel}`} data-event="call" data-location={l.id}>{l.phone}</a></p>
+        <p>Графік: {brand.hours}</p>
+      </div>
+    ))}
+
+    <div class="site-footer__channels">
+      <h2 class="site-footer__title">Зв'язок</h2>
+      <p><a class="link icon-link" href={`mailto:${brand.email}`} data-event="email"><Icon name="mail" size={18} />{brand.email}</a></p>
+      <p><a class="link icon-link" href={brand.instagram} target="_blank" rel="noopener" data-event="social"><Icon name="instagram" size={18} />Instagram</a></p>
+      <p><a class="link icon-link" href={brand.facebook} target="_blank" rel="noopener" data-event="social"><Icon name="facebook" size={18} />Facebook</a></p>
+    </div>
+  </div>
+
+  <div class="container site-footer__future">
+    <h2 class="visually-hidden">Розділи сайту</h2>
+    <p class="site-footer__future-note" aria-hidden="true">Ці розділи сайту в розробці:</p>
+    <ul class="site-footer__future-list">
+      {future.map((f) => <li><FutureLink note="Розділ у розробці">{f}</FutureLink></li>)}
+    </ul>
+  </div>
+
+  <div class="container site-footer__legal">
+    <p>© 2018–2026 Яскрава доШкола ТМ. Ліцензія МОН від 2018 р.</p>
+  </div>
+</footer>

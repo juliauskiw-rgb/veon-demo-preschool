@@ -1,0 +1,99 @@
+/* Hallmark · theme: custom · idea: "Яскраве дитинство складається з простих фігур" · vibe: "світлий, яскравий, конструкторський, турботливий" · paper #FAFCFE · accent #F5A30A · faces Geologica / Onest · posture: light/geometric-sans/chromatic-blue, colour-block · hero: асиметричний — H1 і дві кнопки локацій ліворуч, вежа фігур з фото праворуч */
+/* Hallmark · genre: editorial · job: visit · posture: committed · nav: sticky bar, logo + 6 anchors + call button with a two-location panel; menu button under 1200px · footer: light reference block, two locations, e-mail, socials, future pages, licence line · imagery: client photos in shape masks · signature: shapes that carry facts, two house-shaped locations at the end · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, the client photos are event shots of uneven quality, so each one sits in its own shape and carries one fact; originals requested from the client */
+/* Hallmark · waive 39b · a.loc-btn 76 to 97px tall · concept §6 and §15 set the location buttons as two-line bricks, 72px and up, carrying name, number and street; approved design, the call is the page's job */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system; no literal colours or font families past this block. */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/onest-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colour */
+  --color-bg: #FAFCFE;
+  --color-surface: #EAF3FA;
+  --color-text: #152238;
+  --color-text-muted: #5A6577;
+  --color-primary: #0A6FB4;
+  --color-on-primary: #FAFCFE;
+  --color-accent: #F5A30A;
+  --color-on-accent: #152238;
+  --color-accent-ink: #152238;
+  --color-band: #152238;
+  --color-on-band: #FAFCFE;
+  --color-line: rgb(21 34 56 / 0.14);
+  --color-line-band: rgb(250 252 254 / 0.22);
+  --color-shadow: rgb(21 34 56 / 0.16);
+
+  /* type */
+  --font-display: "Geologica", "Arial Black", system-ui, sans-serif;
+  --font-body: "Onest", "Segoe UI", system-ui, sans-serif;
+  --fs-h1: clamp(2.125rem, 1.45rem + 2.9vw, 4rem);
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.85vw, 3rem);
+  --fs-figure: clamp(2.25rem, 1.75rem + 2.1vw, 3.5rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --fs-small: 0.9375rem;
+  --lh-tight: 1.08;
+  --lh-head: 1.15;
+  --lh-body: 1.6;
+
+  /* space: rhythm 8 · 16 · 24 · 32 · 48 · 72 · 120 · 160 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7.5rem;
+  --s-8: 10rem;
+  --space: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+  --gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  --section-y: clamp(4.5rem, 2.5rem + 7vw, 8.5rem);
+  --container: 1360px;
+  --measure: 65ch;
+  --header-h: 72px;
+
+  /* shape */
+  --radius: 12px;
+  --radius-btn: 14px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-slow: 700ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}

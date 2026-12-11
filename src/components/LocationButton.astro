@@ -1,0 +1,17 @@
+---
+// "Brusok" call button for one location: name large, number and street below. Text number = tel: number.
+import Icon from "./Icon.astro";
+import type { Location } from "../data/site";
+interface Props { loc: Location; tone: "accent" | "primary"; rec?: string; }
+const { loc, tone, rec } = Astro.props;
+---
+<a class:list={["loc-btn", `loc-btn--${tone}`]} href={`tel:${loc.tel}`} data-rec={rec} data-event="call" data-location={loc.id}>
+  <span class="loc-btn__icon"><Icon name="phone" size={22} /></span>
+  <span class="loc-btn__body">
+    <span class="loc-btn__top">
+      <span class="loc-btn__name">{loc.name}</span>
+      <span class="loc-btn__phone">{loc.phone}</span>
+    </span>
+    <span class="loc-btn__street">{loc.street}</span>
+  </span>
+</a>

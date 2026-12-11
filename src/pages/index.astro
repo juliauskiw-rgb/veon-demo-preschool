@@ -1,0 +1,379 @@
+---
+// Homepage demo. Structure and ids: design/concept.md (veon-concept sections); facts: veon/client.json only.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LocationButton from "../components/LocationButton.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Picture from "../components/Picture.astro";
+import Icon from "../components/Icon.astro";
+import { brand, locations, faq } from "../data/site";
+import "../styles/site.css";
+
+const title = "Приватний садочок Львів, 2–6 років | Яскрава доШкола";
+const description = "Ліцензований садочок повного дня для дітей 2–6 років: Новий Львів (вул. Запорізька, 19) і Зимна Вода. Групи 12–15 дітей, англійська з 2 років, 08:30–19:30.";
+
+const [lviv, voda] = locations;
+
+const discounts = [
+  { pct: 20, who: "Дітям військовослужбовців" },
+  { pct: 10, who: "На другу і третю дитину" },
+  { pct: 5, who: "Працівникам ІТ-компаній-партнерів" },
+];
+const clubs = [
+  { name: "Шахи", w: "m" },
+  { name: "Козацький гопак / айкідо", w: "l" },
+  { name: "Футбол", w: "s" },
+  { name: "Гімнастика", w: "m" },
+  { name: "Балет", w: "s" },
+  { name: "Малювання", w: "m" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: brand.name,
+      alternateName: brand.nameEn,
+      email: brand.email,
+      sameAs: [brand.instagram, brand.facebook],
+    },
+    ...locations.map((l) => ({
+      "@type": "Preschool",
+      name: `${brand.name}, ${l.name}`,
+      telephone: l.tel,
+      email: brand.email,
+      address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.id === "novyi-lviv" ? "Львів" : "Зимна Вода", addressCountry: "UA" },
+    })),
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+const B: string = import.meta.env.BASE_URL ?? "/";
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={`${B}fonts/onest-cyrillic-wght-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" type="image/webp" href={`${B}img/hero-720.webp`} imagesrcset={`${B}img/hero-480.webp 480w, ${B}img/hero-720.webp 720w, ${B}img/hero-960.webp 960w`} imagesizes="(min-width: 1024px) 34vw, 86vw" fetchpriority="high" />
+    <script type="application/ld+json" data-rec="R-052" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Header slot="header" />
+
+  <Section id="top" class="hero" rec="R-001,R-003,R-012,R-020,R-021,R-051">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 class="hero__title" data-rec="R-001,R-050">Приватний садочок повного дня для дітей 2–6 років у Новому Львові та Зимній Воді</h1>
+        <p class="hero__lead">Працюємо з 2017 року, ліцензія МОН — з 2018-го. Оберіть ближчу локацію і зателефонуйте.</p>
+        <div class="hero__actions" data-rec="R-002">
+          <LocationButton loc={lviv} tone="accent" />
+          <LocationButton loc={voda} tone="primary" />
+        </div>
+        <p class="hero__slogan">{brand.slogan}</p>
+      </div>
+
+      <div class="hero__tower">
+        <div class="tower__square shape shape--square" data-build style="--i:2"></div>
+        <figure class="tower__arch shape shape--arch" data-build style="--i:0">
+          <Picture name="hero" widths={[480, 720, 960]} w={800} h={1000} eager
+            sizes="(min-width: 1024px) 34vw, 86vw"
+            alt="Жінка читає книжку дівчинці на траві у дворі садочка" />
+        </figure>
+        <div class="tower__half shape shape--half" data-build style="--i:1"></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="fakty" class="facts" rec="R-007,R-018">
+    <div class="container">
+      <h2 class="section-title">Коротко про головне</h2>
+      <ul class="facts__row" data-reveal="grow">
+        <li class="fact fact--circle">
+          <span class="fact__shape"><span class="fact__figure">2–6</span></span>
+          <span class="fact__text">років, 4 групи повного дня</span>
+        </li>
+        <li class="fact fact--square">
+          <span class="fact__shape"><span class="fact__figure">12–15</span></span>
+          <span class="fact__text">дітей у групі</span>
+        </li>
+        <li class="fact fact--arch">
+          <span class="fact__shape"><span class="fact__figure">2</span></span>
+          <span class="fact__text">вихователі на кожну групу</span>
+        </li>
+        <li class="fact fact--half">
+          <span class="fact__shape"><span class="fact__figure fact__figure--time">08:30–19:30</span></span>
+          <span class="fact__text">графік роботи</span>
+        </li>
+        <li class="fact fact--quarter">
+          <span class="fact__shape"><span class="fact__figure">з 2</span></span>
+          <span class="fact__text">років вивчаємо англійську</span>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="programa" class="program band-surface">
+    <div class="container program__grid">
+      <div class="program__claim">
+        <h2 class="section-title">Програма і день дитини</h2>
+        <p class="program__statement">Авторська програма «Лицем до дитини» з елементами Монтессорі</p>
+        <div class="program__note" data-reveal="grow">
+          <span class="program__note-title">Перший місяць — адаптація</span>
+          <span class="program__note-time">08:30–13:00</span>
+          <span class="program__note-text">дитина звикає до садочка за коротшим графіком</span>
+        </div>
+      </div>
+      <ul class="program__list">
+        <li>
+          <h3>Розвиток через дію</h3>
+          <p>Арт-терапія, конструювання, експерименти і природознавство.</p>
+        </li>
+        <li>
+          <h3>Англійська з 2 років</h3>
+          <p>А також музика, танці й ритміка.</p>
+        </li>
+        <li>
+          <h3>Підготовка до школи</h3>
+          <p>У старшій групі — програмування і прості алгоритми.</p>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="gurtky" class="clubs band-surface">
+    <div class="container clubs__grid">
+      <div class="clubs__text">
+        <h2 class="section-title section-title--sm">Гуртки</h2>
+        <p>Після основних занять — додаткові гуртки. Розклад і умови запитайте у своїй локації.</p>
+        <FutureLink note="Розділ у розробці" class="future">Усі гуртки</FutureLink>
+      </div>
+      <ul class="bricks">
+        {clubs.map((c, i) => <li class:list={["brick", `brick--${c.w}`, i % 3 === 1 && "brick--blue", i % 3 === 2 && "brick--orange"]}>{c.name}</li>)}
+        <li class="brick brick--m brick--outline">та інші</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="bezpeka" class="safety" rec="R-006">
+    <div class="container safety__grid">
+      <div class="safety__head">
+        <h2 class="section-title">Безпека і здоров'я</h2>
+        <p class="safety__lead">Власні будівлі з огородженою територією в паркових зонах.</p>
+        <div class="house" data-reveal="grow" aria-hidden="true">
+          <span class="house__roof"></span>
+          <span class="house__body"><span class="house__door"></span></span>
+          <span class="house__fence"></span>
+        </div>
+      </div>
+      <div class="safety__groups">
+        <div class="safety__group">
+          <h3>Будівля і територія</h3>
+          <ul class="icon-list">
+            <li><Icon name="camera" />Відеоспостереження</li>
+            <li><Icon name="bell" />Пожежна та охоронна сигналізація</li>
+            <li><Icon name="shield" />Укриття</li>
+            <li><Icon name="fence" />Огороджена територія</li>
+          </ul>
+        </div>
+        <div class="safety__group">
+          <h3>Фахівці поруч</h3>
+          <ul class="icon-list">
+            <li><Icon name="heart" />Психолог</li>
+            <li><Icon name="doctor" />Медичний працівник</li>
+            <li><Icon name="doctor" />Логопед</li>
+          </ul>
+        </div>
+        <div class="safety__group">
+          <h3>Харчування і прогулянки</h3>
+          <ul class="icon-list">
+            <li><Icon name="apple" />5-разове збалансоване харчування</li>
+            <li><Icon name="apple" />Сезонні фруктові перекуси</li>
+            <li><Icon name="sun" />Щоденні прогулянки</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="komanda" class="team" rec="R-006">
+    <div class="container team__grid">
+      <div class="team__photos">
+        <figure class="team__arch shape shape--arch" data-reveal="grow">
+          <Picture name="team-two" widths={[400, 640, 800]} w={800} h={1000}
+            sizes="(min-width: 1024px) 22vw, 52vw"
+            alt="Дві працівниці садочка у фірмових зелених футболках на святі у дворі" />
+        </figure>
+        <figure class="team__rect shape shape--square">
+          <Picture name="team-group" widths={[640, 960, 1280]} w={1280} h={853}
+            sizes="(min-width: 1024px) 30vw, 90vw"
+            alt="Команда садочка у зелених футболках у дворі" />
+        </figure>
+        <p class="team__badge"><span class="team__badge-num">30+</span> <span>працівників</span></p>
+      </div>
+      <div class="team__text">
+        <h2 class="section-title">Садочок, який заснували ІТ-фахівці</h2>
+        <p class="lead">Садочок заснували ІТ-фахівці у 2017 році. Ліцензія МОН — з 2018 року.</p>
+        <p>Сьогодні з дітьми працюють понад 30 людей із середнім стажем 5 років, серед них психолог, медичний працівник і логопед.</p>
+        <h3 class="team__sub">Що ми робимо поза заняттями</h3>
+        <ul class="initiatives">
+          <li><strong>«Лимонадні дні»</strong> — щорічні свята на підтримку БФ «Таблеточки», БФ «Крила Надії» і ЗСУ.</li>
+          <li><strong>ГО «Яскрава Освіта»</strong> — засновники садочка серед її співзасновників.</li>
+          <li><strong>«ІТ-Миколай»</strong> — ініціатива, яку співзаснували засновники садочка.</li>
+        </ul>
+        <FutureLink note="Розділ у розробці" class="future">Детальніше про нас</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="vartist" class="price">
+    <div class="container price__grid">
+      <div class="price__text">
+        <h2 class="section-title">Вартість і знижки</h2>
+        <p class="lead">Вартість відвідування і вступний внесок уточнюйте за телефоном вашої локації.</p>
+        <ul class="price__phones">
+          {locations.map((l) => (
+            <li><span class="price__loc">{l.name}</span><a class="link" href={`tel:${l.tel}`} data-event="call" data-location={l.id}>{l.phone}</a></li>
+          ))}
+        </ul>
+        <p class="muted">Також діє програма лояльності, деталі розкажуть під час дзвінка. Працюєте в ІТ? Назвіть свою компанію, щоб дізнатися, чи вона серед партнерів.</p>
+        <FutureLink note="Розділ у розробці" class="future">Вартість і умови</FutureLink>
+      </div>
+      <ul class="steps" data-reveal="bars">
+        {discounts.map((d) => (
+          <li class="step" style={`--h:${d.pct / 20}`}>
+            <span class="step__who">{d.who}</span>
+            <span class="step__bar" data-bar><span class="step__pct">{d.pct}%</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="zakhysnykam" class="defenders band-surface" rec="R-008">
+    <div class="container">
+      <h2 class="section-title">Родинам Захисників</h2>
+      <div class="defenders__grid">
+        <article class="panel panel--wide">
+          <p class="panel__who">Кому: дітям загиблих, важко поранених, полонених або зниклих безвісти Захисників</p>
+          <h3 class="panel__title">Безкоштовне навчання за стипендіями ГО «Яскрава Освіта»</h3>
+          <p>Засновники садочка — співзасновники громадської організації «Яскрава Освіта». Актуальні умови і наявність місць уточнюйте за телефоном або e-mail.</p>
+          <div class="panel__actions">
+            <a class="btn btn--primary" href={`mailto:${brand.email}`} data-event="email"><Icon name="mail" />Написати на e-mail</a>
+            <FutureLink note="Розділ у розробці" class="future">Детальніше про стипендії</FutureLink>
+          </div>
+        </article>
+        <article class="panel panel--narrow">
+          <p class="panel__who">Кому: дітям військовослужбовців</p>
+          <h3 class="panel__title"><span class="panel__big">20%</span> знижка на відвідування</h3>
+          <p>Зателефонуйте у свою локацію:</p>
+          <ul class="panel__phones">
+            {locations.map((l) => (
+              <li><span>{l.name}</span><a class="link" href={`tel:${l.tel}`} data-event="call" data-location={l.id}>{l.phone}</a></li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="zhyttia" class="life" rec="R-046,R-047,R-053">
+    <div class="container life__grid">
+      <div class="life__text">
+        <h2 class="section-title">Життя садочка</h2>
+        <p>Свята, «Лимонадні дні» і звичайні дні в садочку — у наших соцмережах.</p>
+        <div class="life__social">
+          <a class="btn btn--primary" href={brand.instagram} target="_blank" rel="noopener" data-event="social"><Icon name="instagram" />Instagram</a>
+          <a class="btn btn--ghost" href={brand.facebook} target="_blank" rel="noopener" data-event="social"><Icon name="facebook" />Facebook</a>
+        </div>
+        <div class="life__future">
+          <FutureLink note="Розділ у розробці" class="future">Галерея</FutureLink>
+          <FutureLink note="Розділ у розробці" class="future">Новини</FutureLink>
+        </div>
+      </div>
+      <div class="life__photos">
+        <figure class="life__a shape shape--square" data-reveal="grow">
+          <Picture name="life-bench" widths={[640, 960, 1280]} w={1280} h={853}
+            sizes="(min-width: 1024px) 42vw, 90vw"
+            alt="Діти сидять на лавці біля святкової стіни на «Лимонадних днях»" />
+        </figure>
+        <figure class="life__b shape shape--arch">
+          <Picture name="life-books" widths={[400, 640, 800]} w={800} h={1000}
+            sizes="(min-width: 1024px) 14vw, 30vw"
+            alt="Жінка і хлопчик розглядають книжки на святковому ярмарку" />
+        </figure>
+        <figure class="life__c shape shape--circle">
+          <Picture name="life-fair" widths={[400, 640, 900]} w={900} h={900}
+            sizes="(min-width: 1024px) 14vw, 30vw"
+            alt="Діти й дорослі біля столу з випічкою на благодійному ярмарку" />
+        </figure>
+        <figure class="life__d shape shape--quarter">
+          <Picture name="life-yard" widths={[400, 640, 900]} w={900} h={900}
+            sizes="(min-width: 1024px) 14vw, 30vw"
+            alt="Дитячий майданчик з гойдалками і гіркою на території садочка" />
+        </figure>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="pytannia" class="faq">
+    <div class="container faq__grid">
+      <div class="faq__head">
+        <h2 class="section-title">Питання батьків</h2>
+        <p class="muted">Не знайшли відповіді? Зателефонуйте у свою локацію.</p>
+      </div>
+      <div class="faq__list">
+        {faq.map((f, i) => (
+          <details class="qa">
+            <summary class="qa__q"><span>{f.q}</span><Icon name="chevron" size={22} class="qa__icon" /></summary>
+            <div class="qa__a">
+              <p>{f.a}</p>
+              {i === faq.length - 1 && (
+                <p class="qa__links">
+                  {locations.map((l) => (
+                    <a class="link icon-link" href={l.form} target="_blank" rel="noopener" data-event="form" data-location={l.id}><Icon name="form" size={18} />Анкета: {l.name}<span class="visually-hidden"> (Google Forms, відкриється в новій вкладці)</span></a>
+                  ))}
+                </p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kontakty" class="contacts" rec="R-004">
+    <div class="container">
+      <h2 class="section-title">Локації і контакти</h2>
+      <div class="houses">
+        {locations.map((l, i) => (
+          <article class:list={["home", i === 0 ? "home--accent" : "home--primary"]}>
+            <div class="home__roof" aria-hidden="true"></div>
+            <div class="home__body">
+              <h3 class="home__name">{l.name}</h3>
+              <p class="home__line"><Icon name="pin" />{l.address}</p>
+              <p class="home__line"><Icon name="clock" />Графік: {brand.hours}</p>
+              <a class="home__call" href={`tel:${l.tel}`} data-event="call" data-location={l.id}><Icon name="phone" size={22} />{l.phone}</a>
+              <div class="home__more">
+                <a class="link icon-link" href={l.form} target="_blank" rel="noopener" data-event="form" data-location={l.id}><Icon name="form" size={18} />Анкета реєстрації<span class="visually-hidden"> (Google Forms, відкриється в новій вкладці)</span></a>
+                <FutureLink note="Розділ у розробці" class="future">Детальніше про локацію</FutureLink>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="contacts__shared">
+        <p>Спільна пошта обох садочків: <a class="link" href={`mailto:${brand.email}`} data-event="email">{brand.email}</a></p>
+        <p class="contacts__social">
+          <a class="link icon-link" href={brand.instagram} target="_blank" rel="noopener" data-event="social"><Icon name="instagram" size={18} />Instagram</a>
+          <a class="link icon-link" href={brand.facebook} target="_blank" rel="noopener" data-event="social"><Icon name="facebook" size={18} />Facebook</a>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+</Base>

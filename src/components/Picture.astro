@@ -1,0 +1,19 @@
+---
+// Client photo in WebP with srcset (public/img, made by scripts/build-images.mjs).
+interface Props { name: string; widths: number[]; w: number; h: number; alt: string; sizes: string; eager?: boolean; class?: string; }
+const { name, widths, w, h, alt, sizes, eager = false, class: cls } = Astro.props;
+const B: string = import.meta.env.BASE_URL ?? "/";
+const srcset = widths.map((x) => `${B}img/${name}-${x}.webp ${x}w`).join(", ");
+---
+<img
+  class={cls}
+  src={`${B}img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={w}
+  height={h}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding={eager ? "sync" : "async"}
+  fetchpriority={eager ? "high" : undefined}
+/>

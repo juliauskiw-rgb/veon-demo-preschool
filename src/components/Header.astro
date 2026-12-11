@@ -1,0 +1,79 @@
+---
+// Sticky header: logo → #top, 6 anchors (R-005), "Подзвонити" with a two-location panel (R-002).
+// <details> keeps the panel and the menu working without JS; header.ts adds Esc / outside click.
+import Icon from "./Icon.astro";
+import { locations, nav } from "../data/site";
+// On the 404 page anchors point back to the homepage: home="/".
+interface Props { home?: string; }
+const { home = "" } = Astro.props;
+const B: string = import.meta.env.BASE_URL ?? "/";
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href={`${home}#top`} aria-label="Яскрава доШкола, на початок сторінки">
+      <picture>
+        <source srcset={B + "img/logo.webp"} type="image/webp" />
+        <img src={B + "img/logo.png"} width="506" height="114" alt="Яскрава доШкола" decoding="async" />
+      </picture>
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="R-005">
+      <ul class="site-nav__list">
+        {nav.map((n) => <li><a class="site-nav__link" href={`${home}${n.href}`}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <details class="pop call" data-pop data-rec="R-002">
+        <summary class="call__btn" data-event="call_open">
+          <Icon name="phone" size={20} />
+          <span class="call__label">Подзвонити</span>
+        </summary>
+        <div class="pop__panel call__panel">
+          <p class="call__hint">Оберіть свою локацію</p>
+          <ul class="call__list">
+            {locations.map((l) => (
+              <li>
+                <a class="call__item" href={`tel:${l.tel}`} data-event="call" data-location={l.id}>
+                  <span class="call__name">{l.name}</span>
+                  <span class="call__street">{l.street}</span>
+                  <span class="call__phone">{l.phone}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details class="pop menu" data-pop>
+        <summary class="menu__btn" aria-label="Меню">
+          <span class="menu__open"><Icon name="menu" size={24} /></span>
+          <span class="menu__close"><Icon name="close" size={24} /></span>
+        </summary>
+        <nav class="pop__panel menu__panel" aria-label="Меню">
+          <ul class="menu__list">
+            {nav.map((n) => <li><a class="menu__link" href={`${home}${n.href}`}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const pops = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-pop]"));
+  const closeAll = (except?: HTMLDetailsElement) => pops.forEach((p) => { if (p !== except) p.open = false; });
+  pops.forEach((p) => {
+    p.addEventListener("toggle", () => { if (p.open) closeAll(p); });
+    p.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { p.open = false; }));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = pops.find((p) => p.open);
+    if (open) { open.open = false; open.querySelector("summary")?.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    const t = e.target as Node;
+    pops.forEach((p) => { if (p.open && !p.contains(t)) p.open = false; });
+  });
+</script>
